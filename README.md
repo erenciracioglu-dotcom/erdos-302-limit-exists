@@ -6,6 +6,13 @@ earlier work"). This repository contains a proof of that statement checked by Le
 consulting the manuscript, which we did not know at the time. As far as we know it is the first formal proof of
 the statement. First published 29 November 2026. License: Apache-2.0.
 
+**Registry record:**
+[PALOMAR-2026-11-29-000077](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000077)
+(version 1, commit `327ba0b`) records `Erdos302.limit_exists` (`Challenge.lean`, `Solution.lean`,
+`comparator.json`). Before a record can be registered, the registry rebuilds the project in a sandbox and checks the
+solution file against the challenge file with Comparator and the Lean, NanoDa and con-ron kernels. The record is
+about the formal proof only; it says nothing about who proved the statement first.
+
 ## The problem
 Let `f(N)` be the largest size of a set `A ⊆ {1, …, N}` that contains no three distinct elements `a`, `b`, `c`
 with `1/a = 1/b + 1/c`. Erdős and Graham (1980) asked for an estimate of `f(N)`, and in particular whether
