@@ -35,7 +35,9 @@ What the theorem gives and what it does not:
 
 * The value of the limit is not determined. The problem stays open.
 * In formal-conjectures the open problem is the statement `erdos_302.parts.i`: `f N / N` tends to a real number
-  whose value is the unknown. The theorem shows that this question is well posed.
+  whose value is the unknown. The theorem shows that this question is well posed. It is proposed there as a solved
+  variant, `erdos_302.variants.limit_exists`, in issue
+  [#8666](https://github.com/google-deepmind/formal-conjectures/issues/8666).
 * Upper bounds for `limsup f(N)/N` and lower bounds for `liminf f(N)/N` are bounds for one number `c`. With the
   results quoted below, `5/8 ≤ c ≤ 0.8461739827964010`; both inequalities have Lean proofs by other authors.
 * The library proves more than the recorded statement. If only the triples with parameter `v < K` are forbidden
@@ -71,7 +73,7 @@ What the theorem gives and what it does not:
   read them) and we followed the link in Khanukov's proof claim. The manuscript had been public for two months,
   and we cannot tell whether GPT-6.2 Astra had been exposed to it. We therefore claim a machine-checked proof
   written without consulting the manuscript, and no priority of any kind.
-* **Known bounds** (not part of this repository): `f(N) ≥ (5/8 + o(1)) N` (Cambie; Lean proof in
+* **Known bounds** (not part of this repository): `f(N) ≥ (5/8 + o(1)) N` (Cambie; a Lean proof is linked in
   formal-conjectures PR [#8275](https://github.com/google-deepmind/formal-conjectures/pull/8275)); a lower-order
   improvement `5N/8 + N/(log N)^(β + o(1))` (Sam Korsky, comment of 5 July 2026 on the problem page) and
   `(5/8 + δ) N` with a very small `δ > 0` (Khanukov, [preprint v0.2.0](https://doi.org/10.5281/zenodo.22737316),
