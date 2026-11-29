@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 302: the limit of f(N)/N exists"
+  description: >-
+    A formal proof of a partial result on Erdős Problem 302, in combinatorial number theory. Let f(N) be the
+    largest size of a subset of {1, ..., N} that contains no three distinct elements a, b, c with
+    1/a = 1/b + 1/c. The formalization proves that f(N)/N converges as N tends to infinity. It does not determine
+    the limit, and the problem of estimating f(N) remains open. The existence of the limit is not a new result:
+    it was first claimed by D. Khanukov in an unrefereed manuscript of September 2026. The proof formalized here
+    was written without knowledge of that manuscript. It follows the same overall plan, but it does not use
+    Ford's theorem on integers with a divisor in a given interval, on which the manuscript relies, and it is
+    self-contained over Mathlib (Mertens' theorem and a weighted Brun sieve are proved in the development).
+  authors:
+    - "Faruk Eren Çıracıoğlu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Faruk Eren Çıracıoğlu"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "11D68", "11N36", "05D05"]
+
+sources:
+  - title: "A limiting density for the distinct-variable Erdős Problem 302"
+    authors:
+      - "Dmitry Khanukov"
+    id: "https://github.com/khanukov/erdos302/tree/ec770bcfd86861bac7f682c5f839d094cc16c604/paper/limit-density"
+    type: "unrefereed manuscript in a public repository, dated 17 September 2026"
+    location: "https://github.com/khanukov/erdos302/blob/ec770bcfd86861bac7f682c5f839d094cc16c604/paper/limit-density/erdos302_limit_density.tex"
+    relationship: independently-proves
+    note: >-
+      The earliest source known to us for the recorded statement. The manuscript was added to that repository on
+      21 September 2026 (commit a60f43511ce0741ef6e80bdb9b620c5bf854f81c). Part (3) of its Theorem 1.1 says that
+      lim f(N)/N exists; the same theorem also gives the bound 0 <= f_R(N) - f(N) <= C N (log R)^(-1/1000) for
+      the problem truncated at v <= R, and a variational formula for the limit, neither of which is recorded
+      here. The README of the manuscript calls it a preliminary proof candidate that has not been refereed; it
+      is not formalized, and it uses Ford's theorem (Ann. of Math. 168 (2008), 367-433) as an external input.
+      The Lean proof was written on 29 November 2026 without knowledge of the manuscript, which we found the
+      same day, after the proof was complete, through the link in the author's proof claim on the problem page.
+      Both arguments parametrize the solutions as (duv, du(u+v), dv(u+v)), treat bounded v by a decomposition
+      into smooth and rough parts, discard the integers with too many small prime factors at some scale, and
+      count the remaining solutions with weights z^(3 Omega(d) + 2 Omega(uv(u+v))) and a sieve with local
+      densities 1/p and (3p-2)/p^2. They differ in the range of small d: the manuscript uses one sieve level for
+      d and (u, v) and covers d < N^eta by Ford's theorem, while the Lean proof uses separate levels and a
+      direct summation over scales. The manuscript uses a Selberg sieve, the Lean proof a weighted Brun sieve.
+      The plan of the Lean proof was proposed by an AI model that named no source (see automation); we cannot
+      tell whether that model had been exposed to the manuscript, so "independently" describes what the people
+      and the model that wrote the Lean code knew, and no priority is claimed.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+    id: "Monogr. Enseign. Math. 28, Geneva, 1980"
+    type: book
+    relationship: background
+    note: "Where the problem is posed, according to the problem database and to Khanukov's manuscript; not consulted directly."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 302"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of the problem database"
+    id: "https://www.erdosproblems.com/302"
+    type: other
+    relationship: background
+    note: >-
+      Statement of the open problem and the bounds 5/8 (S. Cambie) and 9/10 (W. van Doorn). The page lists the
+      problem as open and does not discuss the existence of the limit. Its two comments (K. Kitamura,
+      25 September 2026; S. Korsky, 5 July 2026) and two proof claims (D. Khanukov, 13 September 2026;
+      R. Schuh, 20 July 2026) were read on 29 November 2026 in a copy of the page text made by the maintainer of
+      this repository; they concern upper and lower bounds and do not mention the existence of the limit.
+  - title: "formal-conjectures, FormalConjectures/ErdosProblems/302.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/302.lean"
+    type: other
+    relationship: background
+    note: >-
+      The definitions NoUnitFractionTriple and IsMaxNoTripleCard and the hypothesis hf of the recorded theorem are
+      copied from that file. Its open statement erdos_302.parts.i asks for the value of the limit of f(N)/N; the
+      recorded theorem shows that the limit exists.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/KitaKen1/erdos-302-upper-bound"
+    relationship: independent
+    note: >-
+      Lean proof by K. Kitamura of limsup f(N)/N <= 0.8461739827964010, with the same definitions; linked from
+      formal-conjectures. No code from that repository is used here.
+  - id: "https://github.com/khanukov/erdos302"
+    relationship: independent
+    note: >-
+      Lean proofs by D. Khanukov of an upper bound 140803024/163562355 and of a lower bound 5/8 + delta for
+      Problem 302. The manuscript on the limiting density in the same repository is not formalized. No code from
+      that repository is used here.
+
+status:
+  scope: >-
+    There is one Comparator configuration, comparator.json, with one theorem, Erdos302.limit_exists of
+    Challenge.lean: if f(N) is the largest size of a subset of {1, ..., N} without three distinct elements a, b, c
+    with 1/a = 1/b + 1/c, then f(N)/N converges. The value of the limit is not determined, no rate of
+    convergence is recorded, and Erdős Problem 302 itself is not solved. The library also proves that the
+    problem restricted to solutions with bounded parameter v has a limit (S302.truncated_limit) and differs from
+    the full problem by at most eps(M) N for all N, with eps(M) tending to 0 (S302.pruning); these statements and
+    the supporting lemmas (Mertens' theorem, a weighted Brun sieve, moment bounds for the number of prime
+    factors) are not recorded.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (OpenAI)"]
+      framework: "command-line client without tools; one prompt per call"
+      tool_setup: >-
+        One triage pass and one research prompt on the open statement erdos_302.parts.i of formal-conjectures,
+        in a sweep over open statements of that repository. The answer (notes/astra_answer.md, unedited) is the
+        proof plan: parametrization, smooth and rough decomposition, deletion of integers with too many small
+        prime factors, weighted count of the remaining solutions by a sieve, pruning. The model had no internet
+        access and named no source. It wrote no Lean code for this project.
+      cost:
+        wall_time: "about 10 minutes of model time for the answer"
+        spend_usd: "subscription-based"
+        hardware: "API-only"
+      prompting_notes: "The prompt is notes/astra_question.md."
+    - method: "agent"
+      models: ["Claude Fable 5.2 (Anthropic)"]
+      framework: "chat session with remote access to the maintainer's computer"
+      tool_setup: >-
+        Ran the sweep, audited the answer, rewrote the plan for Lean (notes/blueprint.md) and wrote all Lean code
+        (14 modules, about 4,300 lines): the parametrization, Mertens' theorem with a bounded error, the moment bound,
+        weighted Bonferroni inequalities and the two sieves, the count of solutions with three good members, the
+        pruning step, the smooth and rough decomposition and the limit of the truncated problem. It also wrote
+        the statement and solution files, the referee file, this metadata and the account of earlier work.
+      cost:
+        wall_time: "about two and a half hours for the Lean proof; about four hours of session time in all, not counting the sweep over other statements"
+        spend_usd: "subscription-based"
+        hardware: "cloud session; Lean builds on the maintainer's laptop"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    All mathematics, all Lean code and the account of earlier work were produced by the two AI models above. The
+    human maintainer initiated and supervised the project, copied the comments and proof claims of the problem
+    page for the search for earlier work, approved the publication and ran all builds on his own machine. He is
+    an engineer, not a mathematician, and did not review the mathematics. Correctness rests on the Lean kernel.
+
+fidelity:
+  divergences: >-
+    Compared with Khanukov's Theorem 1.1, only the existence of the limit of f(N)/N is recorded: no rate, no
+    truncated limits and no formula for the limit. The extremal function is the same (largest subset of
+    {1, ..., N} without pairwise distinct a, b, c with 1/a = 1/b + 1/c). It is encoded as in formal-conjectures:
+    f is any function with IsMaxNoTripleCard N (f N) for all N, which determines f; the equation is stated in
+    the rationals; for N = 0 the quotient f(0)/0 is 0 in Lean, which does not affect the limit. The conclusion
+    is the existence of a real number c with f(N)/N tending to c. The proof is not a formalization of the
+    manuscript's proof; see the note on that source.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Fable 5.2 (AI model): statement audit and source reading"
+  notes: >-
+    No human expert has reviewed the argument. The statement in Challenge.lean was written by the AI lead model;
+    its two definitions are copied from formal-conjectures. referee/check_302.lean restates the theorem with
+    the definitions written out and proves that a function f as in the hypothesis exists, so the statement is
+    not vacuous. The search for earlier work covered the problem page with its comments and proof claims, the
+    repositories linked there, the issues and pull requests of formal-conjectures about Problem 302, the Palomar
+    registry and web searches; it was made by an AI model, and it found Khanukov's manuscript only after the
+    Lean proof was complete.
+
+alignment:
+  namespace: "Erdos302"
+  statements:
+    - source: "Khanukov, A limiting density for the distinct-variable Erdős Problem 302, Theorem 1.1 (3): the limit of f(N)/N exists"
+      lean: "Erdos302.limit_exists"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Existence of the limit only; the formula alpha = inf alpha_R and the rate in the same theorem are not
+        recorded. Proved in Solution.lean by S302.erdos_302_limit_exists (S302/Main.lean), by a proof written
+        without knowledge of the source.
+
+acknowledgements: >-
+  Mathlib and the Lean 4 developers; the formal-conjectures project for the formal statement of the problem;
+  Dmitry Khanukov, whose manuscript has priority for the result; the Palomar template.
